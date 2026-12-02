@@ -2,6 +2,7 @@
 
 [Přehled dokumentace](../README.md)
 
+- [C11 — plán uživatelské validace a technická příprava](../history/evidence-and-evolution.md#c11--plán-uživatelské-validace)
 - [Aktuální týdenní tabulka a provozní doba — REQ-12/13](weekly-operating-hours.md)
 - [C08: baseline storno politiky a dva provedené integrační testy](c08-cancellation-baseline.md)
 - [C08 — Change Request: pravidla, dopady, varianty a předávka do C09](../requirements/C08-change-request.md)

@@ -1,5 +1,8 @@
 # Dokumentace projektu
 
+[C11 — plán uživatelské validace](history/evidence-and-evolution.md#c11--plán-uživatelské-validace)
+obsahuje všechny čtyři metody, účastnické podklady a přípravu testovacího prostředí.
+
 [C08 — Change Request: storno politika rezervací](requirements/C08-change-request.md)
 obsahuje plánovanou změnu pro C09 a stav jejího review.
 [Záznam C09](verification/c09-release-record.md) vymezuje výchozí commit,

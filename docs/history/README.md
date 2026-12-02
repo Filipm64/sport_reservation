@@ -12,6 +12,8 @@ Dokumenty zachovávají původní obsah a časový kontext. Aktuální orientace
 | C03 | [Architektura](../architecture/README.md), [AS-IS → TO-BE delta](as-is-to-be-delta.md), [ověřování](../verification/README.md) |
 | C05 | [Detailní návrh](../design/detailed-design.md) |
 | C01–C08 | [Evidence, vývoj, reakce C06 a registr rizik C07/C08](evidence-and-evolution.md) |
+| C10 | [Provozní situace a logy](evidence-and-evolution.md#c10--provozní-situace-a-logy) |
+| C11 | [Plán uživatelské validace](evidence-and-evolution.md#c11--plán-uživatelské-validace), [účastnické podklady](c11-participant-materials.md) |
 | Zadání | [Podklady cvičení](../../assigments/README.md) |
 
 ## Historické obrázky
