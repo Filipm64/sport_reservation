@@ -54,7 +54,7 @@ byste potřebovali postupovat jinak.
 ## D — Pilot pro hráče
 
 Organizujete trénink v **Kryté hale C11** v domluvený den od **19:00 do 20:00**.
-Na začátku potřebujete termín zajistit a říct skupině, s čím může počítat.
+Použijte portál a zjistěte, zda máte halu v domluveném čase zajištěnou.
 Během práce vám moderátor bude předávat zprávy o vývoji situace. Podle nich
 pokračujte tak, jak byste to udělali při skutečném plánování tréninku.
 

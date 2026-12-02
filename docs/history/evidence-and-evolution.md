@@ -1,5 +1,57 @@
 # Evidence and evolution
 
+## C12 — Záznam uživatelské validace
+
+[Zadání C12](../../assigments/SWI_Final_Submission_Students/C12_Validation_Execution_CZ_EN.md)
+· [Protokol pilotu D](#d--krátký-realistický-pilot)
+
+**Metoda a cíl.** Pro C12 jsme zvolili krátký pilot D. Navazuje na
+deklarovanou funkcionalitu schvalování správcem a zkoumá, zda uživatel
+rozumí průběhu jedné rezervace od podání žádosti přes schválení až
+po zrušení při změně plánu.
+
+**Sezení.** Proběhlo 2. 12. 2026 na revizi
+[`13ee506`](https://github.com/Filipm64/sport_reservation/commit/13ee506515c5f7671d8179c5ef3c47794f2256d8).
+P1 byl spolužák mimo tým, aplikaci před sezením neznal a s účastí
+souhlasil. Vystupoval jako zástupce hráče. Správce evidujeme pouze
+označením role.
+
+**Pozorování.** P1 samostatně vytvořil rezervaci pro požadované
+sportoviště a čas. Po odeslání portál zobrazil potvrzení o úspěšné
+rezervaci. Podle tohoto potvrzení P1 vyhodnotil, že rezervace proběhla
+v pořádku.
+V přehledu [Moje rezervace](../requirements/my-reservations.md) portál
+označuje jednotlivé fáze štítky [Čeká na schválení, Potvrzeno a Zrušeno](../../sport_booking/reservations/templates/reservations/home.html#L160).
+Podle shrnutí týmu se P1 v postupu orientoval bez pomoci a hodnotil jej
+jako srozumitelný. Celý pilot včetně storna proběhl podle očekávání
+a bez potíží.
+
+**Nezávislá kontrola při sezení.** Po stornu jsme v databázi ověřili,
+že rezervace P1 měla stav `CANCELLED`.
+
+**Samostatné technické ověření.** Dne 2. 12. 2026 jsme na aplikační verzi
+[`13ee506`](https://github.com/Filipm64/sport_reservation/commit/13ee506515c5f7671d8179c5ef3c47794f2256d8)
+prošli scénář pro krytou halu pomocí Django testovacího klienta a nové
+souborové SQLite. Po každé akci jsme údaje téže rezervace přečetli
+samostatným SQLite připojením pouze pro čtení a dostupnost ověřili
+dotazem na API.
+
+| Krok | Skutečný stav stejné rezervace | Dostupnost termínu |
+| --- | --- | --- |
+| Hráč odeslal žádost přes portál | Žádost čekala na schválení (`PENDING_APPROVAL`). | Termín zůstal volný (`AVAILABLE`). |
+| Správce žádost schválil | Rezervace se potvrdila (`CONFIRMED`) a žádost zmizela z fronty. | Termín byl obsazený (`UNAVAILABLE`). |
+| Hráč rezervaci zrušil | Rezervace zůstala v databázi jako zrušená (`CANCELLED`). | Termín se znovu uvolnil (`AVAILABLE`). |
+
+**Závěr a rozhodnutí.** Podle záznamu týmu P1 dokončil pilot bez pomoci.
+Během sezení se neobjevila překážka, která by vyžadovala změnu zobrazení
+stavů rezervace, proto je ponecháváme v současné podobě.
+
+**Omezení.** Pozorování vychází z jednoho anonymního zástupce hráče
+a ze souhrnného záznamu. Potvrzení na obrazovce dokládá, podle čeho P1
+posoudil výsledek. U rezervace P1 je zaznamenaná kontrola závěrečného
+stavu po stornu. Všechny tři uložené stavy a dostupnost termínu dokládá
+technický průchod na samostatných datech.
+
 ## C11 — Plán uživatelské validace
 
 [Zadání C11](../../assigments/C11%20-%20User%20Validation-20261202/C11_Student_Assignment_CZ_EN.html)
@@ -11,10 +63,11 @@
 · [C · Akceptační posouzení](#c--scénářové-akceptační-posouzení)
 · [D · Pilot](#d--krátký-realistický-pilot)
 
-**Verze plánu:** C11 v1.0, 2. 12. 2026. **Verze produktu:**
+**Verze plánu:** C11 v1.1, 2. 12. 2026. **Verze produktu:**
 [`74f86da`](https://github.com/Filipm64/sport_reservation/commit/74f86da20aeec0335db9195216cdc4738f77efb6).
-**Stav A–D:** `NOT RUN`. Provedení vybrané metody nebo kombinace určí cvičící
-pro C12. Pole pro skutečná pozorování a výsledky jsou připravená k vyplnění.
+**Stav při přípravě C11:** A–D `NOT RUN`. Podle [zadání C12](../../assigments/SWI_Final_Submission_Students/C12_Validation_Execution_CZ_EN.md)
+tým vybere alespoň jednu metodu nebo smysluplnou kombinaci.
+[Záznam C12](#c12--záznam-uživatelské-validace) doplňuje skutečnou zpětnou vazbu.
 Následující protokol je interní. Účastník dostane pouze příslušnou kartu,
 adresu portálu, datum termínů a přístup pro svoji roli.
 
@@ -134,6 +187,9 @@ Formální převzetí zákazníkem by vyžadovalo účast oprávněného zákazn
 **Validační otázka.** Dokážou hráč a správce předat žádost, poznat, kdy
 je termín jistý, a reagovat na změnu plánu v rámci jednoho tréninku?
 
+**Upřesnění v1.1 před C12.** Přímá otázka na výsledek sníží riziko, že
+účastník bude přemýšlet hlavně nad formulací zprávy pro spoluhráče.
+
 **Postup.** Vyhraďte 15–20 minut. Předejte [kartu hráče](c11-participant-materials.md#d--pilot-pro-hráče)
 a [kartu správce](c11-participant-materials.md#d--pilot-pro-správce).
 Použijte dvě oddělené relace a volnou halu 19:00–20:00. Moderátor
@@ -143,10 +199,13 @@ rezervace potřebná pro další fázi, zapište překážku a závislé fáze
 přeskočte. Když uložený stav dovolí pokračovat, zaznamenejte i chybný
 výklad účastníka a pokračujte další zprávou podle plánu.
 
+Po každé fázi se hráče zeptejte „Co se podle vás právě stalo s rezervací?
+Podle čeho to poznáte?“ Odpověď zapište před interní kontrolou.
+
 | Fáze a podnět | Co sledovat | Předem očekávaný důkaz |
 | --- | --- | --- |
-| Hráč řeší první zadání z karty. | Jak požádá o termín a co může podle něj skupině slíbit. | Správný řádek hráče v `PENDING_APPROVAL`, termín `AVAILABLE`. Zapište ID pro další fáze. |
-| Správci pošlete „Skupina podala žádost o halu v domluvenou dobu“. Po jeho vyjádření hráči pošlete „Správce se rozpisem zabýval. Spoluhráči chtějí vědět, s čím mohou počítat“. | Zda správce najde správnou žádost a zda si hráč ověří výsledek a správně ho popíše. | Stejné ID v `CONFIRMED`, termín `UNAVAILABLE`, žádost mimo přehled čekajících. |
+| Hráč řeší první zadání z karty. | Jak požádá o termín a zda chápe stav žádosti po odeslání. | Správný řádek hráče v `PENDING_APPROVAL`, termín `AVAILABLE`. Zapište ID pro další fáze. |
+| Správci pošlete „Skupina podala žádost o halu v domluvenou dobu“. Po jeho vyjádření hráči pošlete „Správce žádost vyřídil. Zjistěte, jak to s termínem dopadlo.“ | Zda správce najde správnou žádost a zda si hráč ověří výsledek a správně ho popíše. | Stejné ID v `CONFIRMED`, termín `UNAVAILABLE`, žádost mimo přehled čekajících. |
 | Hráči pošlete „Trénink odpadá. Uvolněte čas pro jiné hráče“. | Jak hráč vyřeší změnu, podle čeho pozná uvolnění a zda potřebuje pomoc. | Stejné ID v `CANCELLED`, termín `AVAILABLE`. |
 
 **Závěr.** Položte hráči otázky z karty o tom, co si musel domýšlet
