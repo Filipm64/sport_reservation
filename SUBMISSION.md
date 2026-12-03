@@ -9,12 +9,12 @@
 ## 1. Identifikace
 
 - **Projekt:** Rezervační systém sportovišť. [Účel a rozsah](docs/requirements/overview.md)
-- **Tým a skupina cvičení:** Doplnit oficiální označení týmu a skupiny.
+- **Tým a skupina cvičení:** Oficiální označení zatím není evidováno.
 - **Členové:** Jakub Petrov (`PET0471`), Filip Matůš (`MAT0508`),
   Patrik Vachník (`VAC0289`). [Schválení baseline týmem](docs/history/baseline-approval.md)
 - **Repozitář:** [Filipm64/sport_reservation](https://github.com/Filipm64/sport_reservation).
 - **Verze produktu doložená v tomto přehledu:** [`13ee506`](https://github.com/Filipm64/sport_reservation/commit/13ee506515c5f7671d8179c5ef3c47794f2256d8).
-  Finální commit doplnit před odevzdáním zipu.
+  Revize finálního archivu zatím nebyla stanovena.
 - **Instalace, spuštění a testy:** Python 3.14, [závislosti](requirements.txt)
   a souborová SQLite. [README — instalace a migrace](README.md#spuštění-z-kořene-projektu)
   · [README — verifikace](README.md#reprodukovatelné-ověření)
@@ -68,7 +68,7 @@ doplňuje souběh a ochranu proti dvojí alokaci.
 **Omezení ověření:** Souběh je doložen na SQLite. Jiný databázový backend
 ani zátěžové chování nejsou ověřeny. Expirace se kontroluje při operaci
 a lze ji spustit příkazem; plánované spuštění není nakonfigurováno.
-Uživatelská validace je otevřená v [C12](#c12).
+Výsledek uživatelské validace a rozsah kontroly jsou uvedené u [C12](#c12).
 [Provozní mapování](docs/architecture/runtime-deployment.md#spuštění-a-hranice)
 · [rizika R-01 a R-02](docs/history/evidence-and-evolution.md#registr-rizik--c07c08)
 
@@ -86,13 +86,12 @@ Uživatelská validace je otevřená v [C12](#c12).
 | C09 — implementace, CI a release | [Rozsah a integrační ověření](docs/verification/c09-release-record.md) · [verzovaný before → after diff](https://github.com/Filipm64/sport_reservation/compare/ae698d9...6dcf2bd) · [CI pro after `6dcf2bd`](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936) · [zbývající release evidence](#c09) |
 | C10 — provozní situace a logy | [Čtyři skutečně provedené pokusy, kontrola stavu a výřezy logů](docs/history/evidence-and-evolution.md#c10--provozní-situace-a-logy) na `6dcf2bd`: potvrzení, kolize, výpadek databáze a restart. |
 | C11 — příprava validace | [Čtyři validační protokoly A–D](docs/history/evidence-and-evolution.md#c11--plán-uživatelské-validace) · [účastnické karty](docs/history/c11-participant-materials.md) · [ověřený start a reset](docs/history/evidence-and-evolution.md#testovací-prostředí-c11) |
-| C12 — uživatelská validace | [Zpětná vazba P1 a samostatné technické ověření](docs/history/evidence-and-evolution.md#c12--záznam-uživatelské-validace) · [stav a chybějící evidence](#c12) |
+| C12 — uživatelská validace | [Záznam pilotu D a technické ověření](docs/history/evidence-and-evolution.md#c12--záznam-uživatelské-validace) · [shrnutí výsledku](#c12) |
 
 ### C07
 
-**Chybí původní šestislidový status report (část C).** Je potřeba dohledat
-a přiložit původní soubor nebo jeho dostupný export a odkázat na konkrétní
-slidy. Pro část A jsou dohledatelné vypořádání technických nálezů a související
+**Původní šestislidový status report (část C) v dokumentaci chybí.**
+Pro část A jsou dohledatelné vypořádání technických nálezů a související
 důkazy v oddílu [reakce na C06](docs/history/evidence-and-evolution.md#c06--reakce-na-externí-hodnocení).
 [Zadání C07/C08](assigments/SWI_C07_C08_Assignment_CZ_EN_FINAL.html)
 
@@ -102,8 +101,8 @@ důkazy v oddílu [reakce na C06](docs/history/evidence-and-evolution.md#c06--re
 jiným členem týmu, identifikace release artefaktu a rozhodnutí o release
 kandidátovi.** Záznam C09 zachycuje dřívější stav s CI `NOT RUN`.
 Navazující [skutečný běh CI pro `6dcf2bd`](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936)
-skončil úspěšně. Do release evidence doplnit odkaz a dostupný výpis
-CI. Výsledek automatizace dokládá také [lokální log](docs/verification/evidence/c09-automation.log).
+skončil úspěšně. Výpis vzdáleného běhu zatím v release evidenci chybí.
+Výsledek lokální automatizace dokládá [ověřovací log](docs/verification/evidence/c09-automation.log).
 Ruční vizuální kontrola změněného webu C09 zůstává v release záznamu
 označená `NOT RUN`.
 [Otevřené kroky v záznamu C09](docs/verification/c09-release-record.md#co-tento-výsledek-ještě-neuzavírá)
@@ -128,10 +127,9 @@ Všechny tři uložené stavy a dostupnost dokládá samostatný technický běh
   souběžnou propustnost. Přenos záruky exkluzivity na jiný backend
   vyžaduje nové ověření. [ADR-01](docs/architecture/decisions/ADR-001-reservation-coordination.md)
   · [G4](docs/architecture/runtime-deployment.md)
-- **Co zbývá.** Doplnit identifikaci týmu a finální verze, dohledat
-  [původní report C07](#c07) a uzavřít [release evidenci C09](#c09).
-  Bez nezávislé reprodukce
-  chybí druhý doložený průchod instalačním postupem.
+- **Otevřené položky.** Odevzdání zatím nemá evidované označení týmu a skupiny
+  ani finální revizi archivu. Otevřený zůstává stav [reportu C07](#c07)
+  a [release evidence C09](#c09), včetně nezávislého ověření instalace.
 - **Rozhodnutí pro finální odevzdání: `HOLD`.** Aktuální revize je
   technicky předveditelná a automaticky ověřená. Stav `HOLD` platí pro
   kompletní odevzdávací ZIP, dokud zůstávají otevřené povinné položky

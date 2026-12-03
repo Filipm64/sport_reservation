@@ -8,8 +8,8 @@ Pokud si s něčím nevíte rady nebo považujete úlohu za hotovou, řekněte t
 ## A1 — Zajistit kurt
 
 Organizujete tenisový trénink. Zajistěte **Venkovní kurt C11** na domluvené
-datum od **16:00 do 17:00**. Až práci ukončíte, řekněte, co byste teď
-sdělili spoluhráčům o termínu.
+datum od **16:00 do 17:00**. Až skončíte, popište, jak rezervace dopadla
+a podle čeho to poznáte.
 
 ## A2 — Odvolat trénink
 
@@ -22,17 +22,19 @@ Zařiďte, aby tento termín mohli využít jiní hráči. Až práci ukončíte
 
 ### Otázky
 
-1. Jak obvykle domlouváte termín tréninku, když potřebujete rezervovat kurt?
-2. Jaké informace potřebujete, než začnete rezervaci zařizovat?
-3. Podle čeho se rozhodujete, co o termínu sdělit spoluhráčům?
-4. Jak byste postupovali, kdybyste si výsledkem rezervace nebyli jistí?
-5. Jaké informace potřebujete, pokud se plán tréninku později změní?
+1. Co potřebujete vědět o sportovišti a termínu, než se rozhodnete pro rezervaci?
+2. Jak poznáte, že máte sportoviště opravdu zarezervované?
+3. Co uděláte, když si nejste jistí, jestli rezervace prošla?
+4. Co potřebujete vědět po zrušení rezervace?
+5. Co by vás při rezervaci přimělo to vzdát?
 
 ### Praktická sonda
 
 Chcete trénovat v **Kryté hale C11** v domluvený den od **17:00 do 18:00**.
-Použijte portál, jak jste zvyklí. Až práci ukončíte, řekněte, co byste
-teď o termínu sdělili spoluhráčům a co byste případně ještě potřebovali vědět.
+Zkuste si v portálu zajistit tento termín.
+
+Po dokončení se moderátor zeptá: „Co se podle vás právě stalo s rezervací?
+Podle čeho to poznáte?“
 
 ## C — Posouzení dvou scénářů
 
@@ -57,6 +59,9 @@ Organizujete trénink v **Kryté hale C11** v domluvený den od **19:00 do 20:00
 Použijte portál a zjistěte, zda máte halu v domluveném čase zajištěnou.
 Během práce vám moderátor bude předávat zprávy o vývoji situace. Podle nich
 pokračujte tak, jak byste to udělali při skutečném plánování tréninku.
+
+Po každé fázi se moderátor zeptá: „Co se podle vás právě stalo s rezervací?
+Podle čeho to poznáte?“
 
 Na konci řekněte, ve kterém okamžiku jste si museli informace domýšlet
 a co by vám při skutečné domluvě tréninku ještě pomohlo.

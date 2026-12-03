@@ -13,6 +13,7 @@ zrušení a schvalování vybraných sportovišť.
 - [Historie, baseline a školní etapy](docs/history/README.md)
 - [Zadání cvičení](assigments/README.md)
 - [C11 — plán uživatelské validace](docs/history/evidence-and-evolution.md#c11--plán-uživatelské-validace)
+- [Závěrečné odevzdání a evidence C01–C12](SUBMISSION.md)
 
 ## Spuštění z kořene projektu
 

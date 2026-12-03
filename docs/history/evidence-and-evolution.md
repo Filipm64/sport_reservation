@@ -5,26 +5,19 @@
 [Zadání C12](../../assigments/SWI_Final_Submission_Students/C12_Validation_Execution_CZ_EN.md)
 · [Protokol pilotu D](#d--krátký-realistický-pilot)
 
-**Metoda a cíl.** Pro C12 jsme zvolili krátký pilot D. Navazuje na
-deklarovanou funkcionalitu schvalování správcem a zkoumá, zda uživatel
-rozumí průběhu jedné rezervace od podání žádosti přes schválení až
-po zrušení při změně plánu.
+Pro C12 jsme zvolili krátký pilot D, protože navazuje na naši hlavní
+funkcionalitu, schvalování rezervace správcem. Chtěli jsme zjistit, zda
+se hráč zorientuje od podání žádosti přes schválení až po storno při
+změně plánu.
 
 **Sezení.** Proběhlo 2. 12. 2026 na revizi
 [`13ee506`](https://github.com/Filipm64/sport_reservation/commit/13ee506515c5f7671d8179c5ef3c47794f2256d8).
-P1 byl spolužák mimo tým, aplikaci před sezením neznal a s účastí
-souhlasil. Vystupoval jako zástupce hráče. Správce evidujeme pouze
-označením role.
+P1 byl spolužák mimo tým, který aplikaci před sezením neznal a s účastí
+souhlasil. Zastupoval hráče. Druhého aktéra uvádíme jako správce.
 
 **Pozorování.** P1 samostatně vytvořil rezervaci pro požadované
-sportoviště a čas. Po odeslání portál zobrazil potvrzení o úspěšné
-rezervaci. Podle tohoto potvrzení P1 vyhodnotil, že rezervace proběhla
-v pořádku.
-V přehledu [Moje rezervace](../requirements/my-reservations.md) portál
-označuje jednotlivé fáze štítky [Čeká na schválení, Potvrzeno a Zrušeno](../../sport_booking/reservations/templates/reservations/home.html#L160).
-Podle shrnutí týmu se P1 v postupu orientoval bez pomoci a hodnotil jej
-jako srozumitelný. Celý pilot včetně storna proběhl podle očekávání
-a bez potíží.
+sportoviště a čas. Výsledek poznal podle potvrzení v portálu. Průběh
+hodnotil jako srozumitelný a pilot včetně storna dokončil bez pomoci.
 
 **Nezávislá kontrola při sezení.** Po stornu jsme v databázi ověřili,
 že rezervace P1 měla stav `CANCELLED`.
@@ -42,19 +35,16 @@ dotazem na API.
 | Správce žádost schválil | Rezervace se potvrdila (`CONFIRMED`) a žádost zmizela z fronty. | Termín byl obsazený (`UNAVAILABLE`). |
 | Hráč rezervaci zrušil | Rezervace zůstala v databázi jako zrušená (`CANCELLED`). | Termín se znovu uvolnil (`AVAILABLE`). |
 
-**Závěr a rozhodnutí.** Podle záznamu týmu P1 dokončil pilot bez pomoci.
-Během sezení se neobjevila překážka, která by vyžadovala změnu zobrazení
-stavů rezervace, proto je ponecháváme v současné podobě.
-
-**Omezení.** Pozorování vychází z jednoho anonymního zástupce hráče
-a ze souhrnného záznamu. Potvrzení na obrazovce dokládá, podle čeho P1
-posoudil výsledek. U rezervace P1 je zaznamenaná kontrola závěrečného
-stavu po stornu. Všechny tři uložené stavy a dostupnost termínu dokládá
-technický průchod na samostatných datech.
+**Závěr a rozhodnutí.** P1 se v zobrazení výsledku zorientoval bez pomoci,
+proto pro ověřený rozsah ponecháváme [přehled stavů](../requirements/my-reservations.md)
+v současné podobě. Závěr vychází z jednoho sezení. U rezervace P1 jsme
+v databázi zkontrolovali závěrečný stav po stornu. Průběžné stavy a
+dostupnost v jednotlivých fázích dokládá samostatný technický běh.
 
 ## C11 — Plán uživatelské validace
 
 [Zadání C11](../../assigments/C11%20-%20User%20Validation-20261202/C11_Student_Assignment_CZ_EN.html)
+· [Zadání C12](../../assigments/SWI_Final_Submission_Students/C12_Validation_Execution_CZ_EN.md)
 · [Účastnické podklady](c11-participant-materials.md)
 · [Příprava a reset testovacího prostředí](#testovací-prostředí-c11)
 
@@ -63,66 +53,64 @@ technický průchod na samostatných datech.
 · [C · Akceptační posouzení](#c--scénářové-akceptační-posouzení)
 · [D · Pilot](#d--krátký-realistický-pilot)
 
-**Verze plánu:** C11 v1.1, 2. 12. 2026. **Verze produktu:**
+**Verze plánu:** C11 v1.2, 3. 12. 2026. **Výchozí revize produktu:**
 [`74f86da`](https://github.com/Filipm64/sport_reservation/commit/74f86da20aeec0335db9195216cdc4738f77efb6).
-**Stav při přípravě C11:** A–D `NOT RUN`. Podle [zadání C12](../../assigments/SWI_Final_Submission_Students/C12_Validation_Execution_CZ_EN.md)
-tým vybere alespoň jednu metodu nebo smysluplnou kombinaci.
-[Záznam C12](#c12--záznam-uživatelské-validace) doplňuje skutečnou zpětnou vazbu.
-Následující protokol je interní. Účastník dostane pouze příslušnou kartu,
-adresu portálu, datum termínů a přístup pro svoji roli.
+Pro C11 jsme připravili čtyři metody. V C12 jsme provedli
+[pilot D](#c12--záznam-uživatelské-validace). Metody A–C jsou připravené
+jako alternativy. Aktualizace v1.2 zachycuje konečné znění rozhovoru B.
+Úlohy a otázky pro účastníky jsou na [samostatných kartách](c11-participant-materials.md).
 
 ### Společný základ C11
 
-- **Cíl a role.** Organizátor tenisového tréninku potřebuje zajistit místo,
-  sdělit spoluhráčům, zda s termínem mohou počítat, a při změně plánu jej
-  uvolnit. Správce haly rozhoduje o žádostech, aby mohl řídit její rozpis.
-  Používají [stávající webový portál](../../README.md#webové-rozhraní).
-  Všichni mají stejné běžné informace z portálu a stejný rozsah úvodních instrukcí.
-- **Počáteční stav.** Připravte čistá data podle [postupu níže](#testovací-prostředí-c11).
-  Testovací hráč `c11-hrac` má potvrzený Venkovní kurt C11 v 18:00–19:00.
-  Kurt v 16:00–17:00 a Krytá hala C11 v 17:00–18:00 a 19:00–20:00 jsou volné.
-  Použijte datum vypsané při přípravě a místní čas Europe/Prague.
-  Správce `c11-spravce` má samostatné přihlášení. Pro každou metodu
-  připravte nový stav a samostatné relace pro hráče a správce.
-- **Nápověda.** Moderátor smí zopakovat cíl, poskytovat běžné informace
-  o přístupu a řešit technické potíže. Přesný krok ukáže až na vyžádání
-  nebo když by jinak musel úlohu ukončit. Zaznamená doslovně, co poradil
-  a kdy. Pokud je přístup nebo startovní stav chybný, pokus přeruší,
-  obnoví podmínky a poznamená důvod.
-- **Nezávislé ověření.** Nejprve zachyťte uživatelův výrok a jeho důvod,
-  potom interně přečtěte [uložené záznamy](#nezávislá-kontrola-stavu-c11).
-  Porovnejte ID, vlastníka, sportoviště, interval a stav. U uvolnění
-  ověřte navíc dostupnost dotazem na API. Zaznamenejte ji i v pilotu:
-  samotná čekající žádost termín neblokuje, potvrzení ho blokuje.
-  Webová hláška, výrok účastníka a stav databáze se zapisují samostatně.
-  [Životní cyklus](../design/reservation-lifecycle.md) · [Dostupnost](../requirements/check-availability.md)
-- **Rozsah.** Spolužák z jiného týmu může zastoupit hráče nebo správce.
-  Zapište jeho roli a předchozí zkušenost s rezervacemi. Výsledky popíší
-  zkoušenou situaci a účastníky; přenos ke skutečným zákazníkům či
-  provozovatelům by vyžadoval jejich zapojení.
+Sledujeme dvě role. Organizátor tréninku potřebuje zajistit místo,
+poznat stav rezervace a při změně plánu termín uvolnit. Správce haly
+rozhoduje o žádostech a zajišťuje její rozpis. Obě role pracují ve
+[webovém portálu](../../README.md#webové-rozhraní). Účastník dostává kartu
+pro svou roli, datum termínu, adresu portálu a testovací přihlášení.
+
+Pro každou metodu počítáme se stejnou [výchozí sadou dat](#testovací-prostředí-c11).
+Hráč `c11-hrac` má potvrzený Venkovní kurt C11 v 18:00–19:00. Kurt
+v 16:00–17:00 a Krytá hala C11 v 17:00–18:00 a v 19:00–20:00 jsou volné.
+Správce `c11-spravce` používá vlastní přihlášení. Termíny uvádíme
+v místním čase Europe/Prague.
+
+Moderátor může zopakovat cíl nebo pomoct s přístupem. Konkrétní krok
+v portálu vysvětluje na vyžádání nebo v okamžiku, kdy by se úloha jinak
+ukončila. Evidujeme znění i načasování pomoci. Při chybě přístupu nebo
+výchozích dat pokus přerušíme a zaznamenáme důvod.
+
+Nejdřív zachycujeme, jak si účastník výsledek vyložil a o co svůj výklad
+opírá. Potom z [uloženého záznamu](#nezávislá-kontrola-stavu-c11)
+ověřujeme ID rezervace, vlastníka, sportoviště, interval a stav. V pilotu
+a po stornu ověřujeme také dostupnost přes API. Stav žádosti a dostupnost
+mají různý význam: termín blokuje potvrzená rezervace. Účastník může být
+spolužák zastupující cílovou roli. Při vyhodnocení zohledňujeme jeho roli
+a předchozí zkušenost s rezervacemi.
+[Životní cyklus](../design/reservation-lifecycle.md) · [Dostupnost](../requirements/check-availability.md)
 
 ### A — Pozorované uživatelské úlohy
 
-**Validační otázka.** Dokáže organizátor bez návodu zajistit kurt a
-samostatně uvolnit již rezervovaný čas? Podle čeho v obou případech
-pozná výsledek?
-
-**Postup.** Předejte nejprve [kartu A1](c11-participant-materials.md#a1--zajistit-kurt)
-a po jejím ukončení [kartu A2](c11-participant-materials.md#a2--odvolat-trénink).
-A2 používá samostatnou připravenou rezervaci; její provedení nezávisí
-na výsledku A1. Každou úlohu měřte od předání karty po oznámení konce,
-vzdání úlohy nebo po 8 minutách. Sledujte pokusy, omyly, zastavení a pomoc.
+Metodou A bychom ověřili, zda organizátor samostatně zajistí kurt
+a uvolní dříve rezervovaný termín. Zajímá nás také, podle čeho pozná
+výsledek. Počítáme se dvěma nezávislými úlohami. V
+[A1](c11-participant-materials.md#a1--zajistit-kurt) má účastník zajistit
+volný termín. [A2](c11-participant-materials.md#a2--odvolat-trénink) pracuje
+s připravenou rezervací, takže ji lze provést i bez úspěšného dokončení A1.
+Čas měříme od předání karty do okamžiku, kdy účastník úlohu ukončí,
+nejdéle osm minut. Zaznamenáváme pokusy, chyby, zaváhání a případnou pomoc.
 
 | Úloha | Kritéria stanovená předem a důkaz |
 | --- | --- |
-| A1 | Právě jedna rezervace hráče pro kurt 16:00–17:00 je `CONFIRMED` a účastník by termín spoluhráčům oznámil jako zajištěný. Ověřte uložený řádek a poznamenejte zdroj jeho přesvědčení. |
-| A2 | Původní ID rezervace hráče pro kurt 18:00–19:00 zůstalo uložené ve stavu `CANCELLED`, dostupnost je `AVAILABLE` a účastník chápe, že termín je uvolněný. Zapište původní ID už před úlohou. |
+| A1 | V databázi je právě jedna potvrzená rezervace hráče pro kurt 16:00–17:00. Účastník rozpozná, že je termín zajištěný, a popíše, podle čeho to poznal. |
+| A2 | Před úlohou evidujeme ID rezervace pro kurt 18:00–19:00. Po stornu zůstane stejné ID ve stavu `CANCELLED`, API vrátí `AVAILABLE` a účastník rozpozná, že je termín uvolněný. |
 
-Samostatné dokončení vyžaduje správný stav a odpovídající výrok bez
-navádějící pomoci. Když výsledek odpovídá až po nápovědě, zapište
-„s pomocí“. Nesoulad výroku a stavu nebo nedokončení popište zvlášť.
-Čas slouží k popisu průběhu. Metoda ukáže konkrétní překážky, ale
-neodhadne četnost jejich výskytu u všech hráčů.
+Za samostatné dokončení považujeme správný uložený stav a správné
+pochopení výsledku bez navádějící pomoci. Zvlášť evidujeme dokončení
+s pomocí, nedokončení a nesoulad mezi výrokem a stavem. Metoda může ukázat
+konkrétní překážky při práci v portálu. Z jednoho pozorování nelze určit,
+jak často na ně narazí ostatní hráči.
+
+**Záznamový formulář.** Metoda A zůstala připravenou alternativou.
 
 | Úloha | Čas | Kroky, chyby a zastavení | Pomoc | Doslovný výrok a důvod | Uložený stav / dostupnost | Interpretace |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -131,22 +119,23 @@ neodhadne četnost jejich výskytu u všech hráčů.
 
 ### B — Strukturovaný rozhovor a použití
 
-**Validační otázka.** Jaké signály považuje organizátor za dostatečné,
-aby mohl spoluhráčům slíbit termín? Odpovídá jim zobrazení žádosti o halu?
+Rozhovor B zkoumá, podle čeho uživatel poznává stav rezervace a zda se
+podle stejných vodítek orientuje i v našem portálu.
+[Pět připravených otázek](c11-participant-materials.md#otázky) vychází
+z běžné zkušenosti s rezervováním. Týkají se výběru termínu, rozpoznání
+potvrzené rezervace, nejistoty, storna a důvodů k nedokončení rezervace.
+Pořadí otázek je pro všechny účastníky stejné. Z odpovědí zaznamenáváme
+krátké doslovné výroky a zvlášť očekávání, která jsme z nich vyvodili.
 
-**Postup.** Nejdřív položte všech [pět otázek](c11-participant-materials.md#otázky)
-ve stejném pořadí, bez napovídání stavů portálu. Ke každé zapište krátký
-doslovný výrok a zvlášť odvozené očekávání. Poté předejte
-[praktickou sondu B](c11-participant-materials.md#praktická-sonda) pro
-volnou halu v 17:00–18:00. Správce v průběhu sondy žádost nevyřizuje.
+V [praktické úloze](c11-participant-materials.md#praktická-sonda) by se
+účastník pokusil zajistit Krytou halu C11 v 17:00–18:00. Správce během
+úlohy žádost nevyřizuje, takže po úspěšném podání očekáváme
+`PENDING_APPROVAL`. Popis účastníka bychom porovnali s uloženým stavem
+a zapsali, která informace v portálu ho k jeho závěru vedla. Rozhovor
+popisuje očekávání účastníka. Závěr o chování portálu se opírá
+o technické ověření praktické úlohy a platí pro tento scénář.
 
-**Interpretace a důkaz.** Při oznámení konce zachyťte, co by účastník řekl
-spoluhráčům a o jaký signál se opírá. Ověřte odpovídající uložený řádek
-(`PENDING_APPROVAL` po podání) nebo jeho nepřítomnost. Zapište shodu,
-rozpor či nejasnost mezi odpověďmi, chováním a stavem. Pokud účastník
-považuje čekající žádost za jistý termín, zachyťte konkrétní signál,
-který uvedl. Rozhovor ukáže očekávání a slovník účastníka. Funkční
-výsledek dokládá sonda a rozsah závěru je omezen na tento případ.
+**Záznamový formulář.** Metoda B zůstala připravenou alternativou.
 
 | Otázka / sonda | Doslovný výrok | Očekávání | Činnost a pozorovaný signál | Uložený stav | Interpretace |
 | --- | --- | --- | --- | --- | --- |
@@ -159,23 +148,23 @@ výsledek dokládá sonda a rozsah závěru je omezen na tento případ.
 
 ### C — Scénářové akceptační posouzení
 
-**Validační otázka.** Stačí aktuální portál organizátorovi ke spolehlivé
-domluvě tréninku a k uvolnění termínu při včasné změně plánu?
-
-**Postup.** Zástupci organizátorů předejte [kartu C](c11-participant-materials.md#c--posouzení-dvou-scénářů)
-včetně otázek k vhodnosti. Na běžícím portálu proveďte C1. C2 posuďte
-s účastníkem a při provedení použijte připravenou samostatnou rezervaci.
+Metodou C bychom posoudili, zda portál splňuje potřeby organizátora
+ve dvou situacích popsaných na [kartě C](c11-participant-materials.md#c--posouzení-dvou-scénářů).
+Scénář C1 počítá s provedením na běžícím portálu. U C2 bychom s účastníkem
+probrali, zda výsledek odpovídá jeho potřebě uvolnit termín. K případnému
+provedení C2 slouží samostatná připravená rezervace.
 
 | Scénář | Předem dané podmínky přijetí | Ověření na produktu |
 | --- | --- | --- |
-| C1 — oznámit zajištěný termín | Správný kurt a termín 16:00–17:00 jsou potvrzené a účastník na webu najde dost informací, aby je mohl oznámit skupině. | Po provedení porovnejte vlastníka, interval a `CONFIRMED` v SQLite a dostupnost `UNAVAILABLE` v API s tím, co účastník vyčetl z webu. |
-| C2 — uvolnit již zajištěný termín | Včasné storno zachová původní rezervaci jako zrušenou, dovolí dalším hráčům využít termín a výsledek je pro vlastníka srozumitelný. | Předem zapište ID rezervace 18:00–19:00 a zkontrolujte, že nejzazší čas pro storno ještě neuplynul. Při provedení ověřte stejné ID v `CANCELLED` a `AVAILABLE` v API. |
+| C1 — zajistit termín | Účastník najde potvrzení pro správný kurt a čas 16:00–17:00 a považuje ho za dostatečné. | Porovnáváme jeho závěr s uloženým vlastníkem, intervalem a stavem `CONFIRMED`. API má vrátit `UNAVAILABLE`. |
+| C2 — uvolnit zajištěný termín | Včasné storno uvolní termín a vlastník pozná, že byla rezervace zrušena. | Předem evidujeme ID rezervace 18:00–19:00 a ověřujeme, že storno lhůta neuplynula. Po stornu má stejné ID stav `CANCELLED` a API vrací `AVAILABLE`. |
 
-**Interpretace.** Zapište hodnocení vhodnosti účastníkem, jeho námitky
-a chybějící podmínky. U každého provedeného scénáře vyhodnoťte i skutečný
-stav; samotné posouzení scénáře bez spuštění je podkladem k diskusi.
-Závěr platí pro dané podmínky a vyjadřuje stanovisko zástupce uživatele.
-Formální převzetí zákazníkem by vyžadovalo účast oprávněného zákazníka.
+Ve výsledku bychom vedle skutečného stavu zaznamenali hodnocení
+účastníka, jeho námitky a případné chybějící podmínky. Závěr by popisoval
+vhodnost řešení pro dané scénáře z pohledu zástupce uživatele.
+Formální převzetí produktu vyžaduje rozhodnutí oprávněného zákazníka.
+
+**Záznamový formulář.** Metoda C zůstala připravenou alternativou.
 
 | Scénář | Důvod hodnocení účastníka a námitky | Provedení | Stav / dostupnost | Vyhodnocení podmínek |
 | --- | --- | --- | --- | --- |
@@ -184,54 +173,46 @@ Formální převzetí zákazníkem by vyžadovalo účast oprávněného zákazn
 
 ### D — Krátký realistický pilot
 
-**Validační otázka.** Dokážou hráč a správce předat žádost, poznat, kdy
-je termín jistý, a reagovat na změnu plánu v rámci jednoho tréninku?
+Pro pilot D jsme připravili scénář, který sleduje jednu rezervaci od
+žádosti hráče přes rozhodnutí správce až po zrušení tréninku. Počítali
+jsme s 15–20 minutami, dvěma oddělenými přihlášeními a volnou halou
+v 19:00–20:00. Role vymezují [karta hráče](c11-participant-materials.md#d--pilot-pro-hráče)
+a [karta správce](c11-participant-materials.md#d--pilot-pro-správce).
+Moderátor mezi fázemi předává informace, které simulují běžnou domluvu
+mimo portál.
 
-**Upřesnění v1.1 před C12.** Přímá otázka na výsledek sníží riziko, že
-účastník bude přemýšlet hlavně nad formulací zprávy pro spoluhráče.
+Po každé fázi nás zajímá, jak hráč rozumí výsledku a o kterou informaci
+v portálu se opírá. Jeho odpověď zaznamenáváme před kontrolou databáze.
+Pokud stav dovolí pokračovat, následuje další fáze i v případě chybného
+výkladu. Pokud potřebná žádost nebo rezervace nevznikne, zaznamenáváme
+překážku a navazující fáze končí.
 
-**Postup.** Vyhraďte 15–20 minut. Předejte [kartu hráče](c11-participant-materials.md#d--pilot-pro-hráče)
-a [kartu správce](c11-participant-materials.md#d--pilot-pro-správce).
-Použijte dvě oddělené relace a volnou halu 19:00–20:00. Moderátor
-předává události podle tabulky až po zaznamenání předchozí fáze. Zprávy
-simulují běžnou domluvu mimo portál. Pokud nevznikne žádost nebo potvrzená
-rezervace potřebná pro další fázi, zapište překážku a závislé fáze
-přeskočte. Když uložený stav dovolí pokračovat, zaznamenejte i chybný
-výklad účastníka a pokračujte další zprávou podle plánu.
-
-Po každé fázi se hráče zeptejte „Co se podle vás právě stalo s rezervací?
-Podle čeho to poznáte?“ Odpověď zapište před interní kontrolou.
-
-| Fáze a podnět | Co sledovat | Předem očekávaný důkaz |
+| Fáze | Pozorování | Očekávaný stav a dostupnost |
 | --- | --- | --- |
-| Hráč řeší první zadání z karty. | Jak požádá o termín a zda chápe stav žádosti po odeslání. | Správný řádek hráče v `PENDING_APPROVAL`, termín `AVAILABLE`. Zapište ID pro další fáze. |
-| Správci pošlete „Skupina podala žádost o halu v domluvenou dobu“. Po jeho vyjádření hráči pošlete „Správce žádost vyřídil. Zjistěte, jak to s termínem dopadlo.“ | Zda správce najde správnou žádost a zda si hráč ověří výsledek a správně ho popíše. | Stejné ID v `CONFIRMED`, termín `UNAVAILABLE`, žádost mimo přehled čekajících. |
-| Hráči pošlete „Trénink odpadá. Uvolněte čas pro jiné hráče“. | Jak hráč vyřeší změnu, podle čeho pozná uvolnění a zda potřebuje pomoc. | Stejné ID v `CANCELLED`, termín `AVAILABLE`. |
+| Hráč žádá o termín podle karty. | Jak žádost podá a zda rozpozná, že zatím čeká. | Rezervace hráče ve stavu `PENDING_APPROVAL`, termín `AVAILABLE`. ID používáme i v dalších fázích. |
+| Správce dostane zprávu o žádosti. Hráč se po vyřízení dozví, že se může podívat na výsledek. | Zda správce najde správnou žádost a zda hráč rozpozná výsledek. | Stejné ID ve stavu `CONFIRMED`, termín `UNAVAILABLE`, žádost mimo přehled čekajících. |
+| Hráč dostane zprávu, že trénink odpadá. | Jak uvolní termín, podle čeho pozná výsledek a zda potřebuje pomoc. | Stejné ID ve stavu `CANCELLED`, termín `AVAILABLE`. |
 
-**Závěr.** Položte hráči otázky z karty o tom, co si musel domýšlet
-a co by mu pomohlo. Zeptejte se správce, podle čeho určil, že vyřídil
-správnou žádost, a jaké informace by potřeboval u skutečného rozpisu.
-Průchod posuďte podle návaznosti všech tří stavů, přesnosti výroků,
-předání mezi rolemi a zaznamenané pomoci. Pilot zkoumá krátkou simulaci
-s připravenými termíny a bez provozního zatížení. Dlouhodobá spolehlivost,
-zátěž a skutečný komunikační režim sportoviště zůstávají mimo její rozsah.
+V závěru nás zajímá, co si hráč musel domýšlet a jaké informace mu
+chyběly. U správce sledujeme, podle čeho poznal, že vyřídil správnou
+žádost a co by potřeboval při skutečné správě rozpisu. Pilot zachycuje
+krátkou práci s připravenými termíny. Zátěž, dlouhodobá spolehlivost
+a běžný provoz sportoviště jsou mimo jeho rozsah.
 
-| Fáze | Akce, prodlevy a pomoc | Doslovný výrok | ID, stav a dostupnost | Interpretace |
-| --- | --- | --- | --- | --- |
-| Žádost | | | | |
-| Rozhodnutí | | | | |
-| Storno | | | | |
-| Závěrečné otázky | | | | |
+Pro jednotlivé fáze protokol počítá se záznamem akcí, prodlev, pomoci,
+výroku účastníka, ID rezervace, uloženého stavu, dostupnosti a interpretace.
+Průběh provedeného pilotu a jeho výsledky jsou v [záznamu C12](#c12--záznam-uživatelské-validace).
 
 ### Testovací prostředí C11
 
-Z kořene repozitáře použijte virtuální prostředí s balíčky podle
-[README](../../README.md#spuštění-z-kořene-projektu). Níže uvedený postup
-jej používá s místní dočasnou SQLite, dvěma testovacími účty a běžným
-Django serverem. Venkovní kurt potvrzuje rovnou, krytá hala vyžaduje
-schválení. Obě sportoviště mají otevřeno 08:00–22:00 a storno lhůtu
-120 minut. Všechny termíny jsou dva kalendářní dny dopředu, aby bylo
-možné cvičit včasné storno i po schválení v pilotu.
+Testovací prostředí jsme připravili v lokální dočasné SQLite se dvěma
+účty. Django běží přes virtuální prostředí se závislostmi uvedenými
+v [README](../../README.md#spuštění-z-kořene-projektu). Venkovní kurt
+potvrzuje rezervace rovnou, krytá hala vyžaduje schválení. Obě
+sportoviště mají otevřeno 08:00–22:00 a dvouhodinovou storno lhůtu.
+Termíny jsou dva kalendářní dny dopředu, aby šlo při pilotu rezervaci
+včas zrušit i po schválení. Níže je příkaz, kterým jsme prostředí
+z kořene repozitáře připravili.
 [Vytvoření](../requirements/create-reservation.md)
 · [Fronta správce](../requirements/staff-approval-queue.md)
 · [Storno](../requirements/cancel-reservation.md)
@@ -290,12 +271,10 @@ PY
 )
 ```
 
-Portál otevřete na [127.0.0.1:8011](http://127.0.0.1:8011/). Z výpisu
-předejte pouze datum a přihlášení odpovídající roli. Při souběžném pilotu
-použijte dva izolované profily prohlížeče nebo běžné a soukromé okno.
-**Reset** provedete zastavením serveru (Ctrl+C) a zopakováním celého
-bloku. Vznikne nová cesta k DB, nový výchozí stav a nová přihlášení.
-Znovu ověřte datum a použijte čisté prohlížečové relace.
+Portál běží na [127.0.0.1:8011](http://127.0.0.1:8011/). Výpis obsahuje
+datum a přihlášení pro obě role. Každá role pracuje v oddělené relaci.
+Reset spočívá v zastavení serveru a opakovaném spuštění stejného bloku.
+Vznikne nová cesta k databázi, nový výchozí stav a nová přihlášení.
 
 **Technická příprava ověřena 2. 12. 2026.** Postup byl dvakrát spuštěn
 na Pythonu 3.14.6, Django 6.1.1 a SQLite 3.53.2. V obou bězích se aplikovaly
@@ -308,8 +287,9 @@ kontrola prostředí před zapojením účastníků.
 
 ### Nezávislá kontrola stavu C11
 
-V druhém terminálu nahraďte cestu hodnotou `C11 DB` z výpisu. Dotaz
-otevře databázi pouze ke čtení a vypíše časy v Europe/Prague.
+Při nezávislé kontrole předáváme příkazu skutečnou cestu z položky
+`C11 DB` ve výpisu serveru. Dotaz otevírá databázi pouze ke čtení
+a vypisuje časy v Europe/Prague.
 
 ```sh
 .venv/bin/python - /tmp/sport-booking-c11.XXXXXX/c11.sqlite3 <<'PY'
@@ -337,11 +317,11 @@ with sqlite3.connect(db, uri=True) as connection:
 PY
 ```
 
-Dostupnost kontrolujte z přihlášené interní relace požadavkem
+Dostupnost kontrolujeme z přihlášené relace požadavkem
 `GET /api/availability/` s parametry `resource_id`, `starts_at`
-a `ends_at`. Použijte ID a datum z výpisu a interval ISO 8601 s
-časovým pásmem. Je-li v časovém údaji `+`, zakódujte ho v URL jako
-`%2B` nebo použijte pro dotaz UTC s koncovkou `Z`.
+a `ends_at`. Dotaz obsahuje ID sportoviště a interval ISO 8601
+s časovým pásmem. Znak `+` v časovém posunu se v URL kóduje jako
+`%2B`. Pro čas v UTC lze použít koncovku `Z`.
 [Popis API](../../README.md#api-a-předvedení)
 
 ## C10 — Provozní situace a logy
