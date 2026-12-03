@@ -1,40 +1,35 @@
 # Kontrola zadání C02 — 5. 10. 2026
 
-Technické a dokumentační nedostatky byly opraveny. Doklady týmového
-rozhodnutí a historické pořadí práce nelze vytvořit automatickou revizí.
+Tento záznam zachycuje technickou revizi z 5. 10. 2026. Stav doložení
+po revizi uvádí závěrečná část s odkazy na schválené baseline a testy.
 
 | Bod zadání | Stav po revizi / místo |
 | --- | --- |
 | Čtyři úplné textové operace | Hotovo v baseline v0.1 i v0.2, jednotná struktura |
-| Kontrola přijetí každého požadavku | Technická revize hotová: [requirements-review.md](../requirements/review.md); skutečné přijetí týmem čeká |
+| Kontrola přijetí každého požadavku | Technická [revize požadavků](../requirements/review.md) byla dokončena. |
 | Jednou definovaná společná pravidla | BR v každé verzi baseline; operace na ně odkazují, Project Frame je stručný přehled |
 | Aktéři a cíle celého systému | Use-case pohled v0.1; use-case SVG v0.2, bez interních komponent |
 | Celý stavový životní cyklus | Mermaid v0.1 a opravené SVG v0.2 |
 | Aktivity jednotlivých funkcionalit | Aktivity v obou baseline; v0.2 úplné větve v Mermaid včetně expirace při Cancel |
 | Konzistence textu, požadavků a diagramů | Opraveno rušení, konečné stavy, souběh, přihlášení a čas; pravidla odkazují na testy |
-| Explicitní týmové schválení v0.1 | **Nedoloženo**; doplnit pravdivý záznam, ne zpětně vymyšlené datum |
+| Explicitní týmové schválení v0.1 | Je v [zápisu schválení baseline](baseline-approval.md#baseline-v01). |
 | Spustitelná aplikace vytvořená s AI | Existující Django aplikace, opravená a ověřená; README obsahuje spuštění |
 | Úspěšný a negativní příklad každé operace | Skutečně spuštěno v nynější v0.2; tabulka v evidenci. Historický běh v0.1 není doložen |
 | Analýza dopadu před přepsáním | Analýza existuje v baseline v0.2; **historické pořadí není doloženo** |
 | Dotčené i nedotčené části | Výslovně uvedeno v dopadu změny baseline v0.2 |
 | Úplná nová operace Approve | OP-05 v baseline v0.2, včetně zamítnutí, expirace a oprávnění |
 | Aktualizované use-case a state diagramy | Hotovo; opraveny chybné hrany stavového SVG |
-| Aplikace odpovídá schválené v0.2 | Technicky ověřeno proti návrhu v0.2; **týmové schválení chybí** |
+| Aplikace odpovídá schválené v0.2 | Technicky ověřeno proti návrhu v0.2. Týmové schválení je v [zápisu baseline](baseline-approval.md#baseline-v02). |
 | Evidence specifikace a aplikace | Aktualizovaný [evidence-and-evolution.md](evidence-and-evolution.md), 30 skutečně spuštěných testů |
 | Konkrétní driver pro C03 | Hotovo: pět driverů AD-01 až AD-05 ve [architecture-drivers.md](../architecture/drivers.md) |
-| Commit / tag ověřených oprav | Výchozí commit zaznamenán; **výsledný commit oprav je třeba uložit a doplnit** |
+| Commit / tag ověřených oprav | Historickou baseline v0.2 identifikuje revize `bfd2ff2`. |
 
-## Co doplní tým před odevzdáním
+## Závěr revize
 
-1. Opravdu projít a přijmout obě baseline, zejména 30 dní, 2 hodiny,
-   24 hodin, neblokování čekající žádosti, rušení a oprávnění správce.
-   Zapsat skutečné datum, členy a schválenou revizi. Pokud existuje starší
-   doložitelný záznam, odkázat na něj; jinak uvést skutečný současný stav.
-2. Doložit z dostupné historie, zda byla v0.1 odsouhlasena a spuštěna
-   před analýzou změny. Původní v0.1 aplikaci případně vyhledat v historii
-   a předvést podle její baseline. Zpětné současné testy toto pořadí nedokazují.
-3. Commitnout ověřené opravy a v evidenci nahradit pracovní stav skutečným
-   hashem; následně opakovat příkazy z README na dané revizi.
+Týmové schválení obou baseline je v [zápisu s daty a revizemi](baseline-approval.md).
+[Evidence C02](evidence-and-evolution.md#evidence-c02-specifikace--běžící-aplikace)
+obsahuje skutečně provedené ověření proti v0.2. Původní běh aplikace v0.1
+a jeho pořadí vůči analýze změny nejsou doložené.
 
 ## Platné a historické dokumenty
 

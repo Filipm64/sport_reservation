@@ -145,10 +145,9 @@ s uchováním 30 dní, i při selhání ověřovacího skriptu. Pokud selže ins
 závislostí ještě před spuštěním skriptu, je příčina v logu kroku na GitHubu.
 CI nepotřebuje vlastní secrets ani zápisová oprávnění k repozitáři.
 
-Konfigurace je připravená; výsledek skutečného běhu na GitHubu se doloží
-až po commitnutí a pushnutí změn. CI samo nenastavuje zákaz merge při
-neúspěchu — případné povinné kontroly se nastavují v pravidlech větve.
-Syntaxe spouštění odpovídá [dokumentaci GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+Workflow prošlo při pushi [revize C09](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936)
+i [revize použité v C12](https://github.com/Filipm64/sport_reservation/actions/runs/46877576957).
+Výsledky, nastavení a rozsah ověření shrnuje [záznam C09](docs/verification/c09-release-record.md#6-automatizace-a-github-actions).
 
 ## Expirace a C03
 

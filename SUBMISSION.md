@@ -99,13 +99,12 @@ důkazy v oddílu [reakce na C06](docs/history/evidence-and-evolution.md#c06--re
 
 **Chybí doložené peer review implementace, čistý checkout a reprodukce
 jiným členem týmu, identifikace release artefaktu a rozhodnutí o release
-kandidátovi.** Záznam C09 zachycuje dřívější stav s CI `NOT RUN`.
-Navazující [skutečný běh CI pro `6dcf2bd`](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936)
+kandidátovi.** [Vzdálený běh CI pro `6dcf2bd`](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936)
 skončil úspěšně. Výpis vzdáleného běhu zatím v release evidenci chybí.
 Výsledek lokální automatizace dokládá [ověřovací log](docs/verification/evidence/c09-automation.log).
 Ruční vizuální kontrola změněného webu C09 zůstává v release záznamu
 označená `NOT RUN`.
-[Otevřené kroky v záznamu C09](docs/verification/c09-release-record.md#co-tento-výsledek-ještě-neuzavírá)
+[Hranice release evidence C09](docs/verification/c09-release-record.md#4-navazující-ověření-a-hranice-tohoto-kroku)
 
 ### C12
 

@@ -3,13 +3,11 @@
 Datum přípravy: **17. 11. 2026**. Podklad:
 [zadání C09](../../assigments/C09_ZADANI_CZ_EN_PODROBNE.html).
 
-**Stav: krok 2 — implementace připravená v pracovním stromu.**
-Automatizované implementační ověření: **123 testů prošlo**, bez přeskočení,
-včetně souborové SQLite a souběhu. Automatizace a workflow GitHub CI jsou
-připravené (část 6); skutečný vzdálený běh je NOT RUN. Review diffu spolužákem, nezávislá
-reprodukce, vizuální kontrola a release rozhodnutí ještě následují.
-Vlastníkem navazující práce je tým projektu. Očekávání v mapě níže jsou
-původní test basis; skutečné provedení rozepisuje část 5.
+**Stav změny.** Implementace je uložená v revizi `6dcf2bd`.
+Lokálně prošlo všech **123 testů** včetně testů souběhu na souborové SQLite.
+Na stejné revizi uspěl také [vzdálený běh CI](#6-automatizace-a-github-actions).
+[Hranice release evidence](#4-navazující-ověření-a-hranice-tohoto-kroku)
+uvádějí, které kroky nemáme doložené.
 
 ## 1. Převzaté rozhodnutí a identita vstupu
 
@@ -33,14 +31,14 @@ původní test basis; skutečné provedení rozepisuje část 5.
   **necommitnuté**. SHA-256 tehdejšího obsahu před doplněním stavu implementace:
   `b63f0bcefe0f7cc417c1e4fe59e10ac96612045881cf4c29c251fc8bfa9ffd85`.
   Samotný before commit neobsahuje nové upřesnění požadavku. Samostatný
-  přípravný commit nebyl vytvořen; dokumentace i implementace zůstávají
-  jako kontrolovatelný diff a nové soubory. Před označením RC uložit změny
-  do commitu a doplnit after hash. Testovaný obsah identifikuje manifest
+  přípravný commit nebyl vytvořen. Obsah původního lokálního ověření
+  identifikuje manifest
   SHA-256 souborů v implementačním logu (část 5).
 - Lokální změny `.DS_Store` a `sport_booking/db.sqlite3` nejsou vstupem
   ověření ani součástí plánované změny. Testy připraví vlastní data.
-- **After commit/tag a release artefakt:** zatím nevznikly; implementace
-  je v pracovním stromu. Doplní se při identifikaci RC.
+- **After commit:** [`6dcf2bd`](https://github.com/Filipm64/sport_reservation/commit/6dcf2bd67f478b952a54cbb6bc5ff63ccbdefe5e).
+  Repo obsahuje [diff změny](https://github.com/Filipm64/sport_reservation/compare/ae698d9...6dcf2bd).
+  Samostatný release artefakt ani tag nejsou doložené.
 
 ## 2. Nejmenší schválená změna
 
@@ -151,21 +149,15 @@ SPORT_BOOKING_TEST_DB=/tmp/sport-booking-c09-step3.sqlite3 .venv/bin/python spor
 python3 scripts/update_docs.py --check
 ```
 
-Test runner souborovou testovací DB vytváří a odstraňuje; nepoužívat cestu
-k aplikační DB. K běhu uložit commit, skutečné prostředí, příkazy, exit code
-a log, ke scénářům actual a verdikt. Skutečné provedení je uvedené v části 5;
-samotná kontrola dokumentace neověřuje aplikaci.
+Test runner vytváří a odstraňuje vyhrazenou testovací DB. Údaje o prostředí,
+příkazech, výsledcích a verzích jsou v části 5. Vzdálený běh je doložený
+v části 6.
 
-Automatizační skript a push/PR CI jsou připravené v části 6. V dalších
-krocích doplníme review implementace jiným členem, čisté sestavení/test/start a smoke-check
-jiným člověkem, runtime a uzamčené závislosti, identitu artefaktu,
-konfiguraci a schéma, postup aktualizace a omezení obnovy.
-Návrat ke starému kódu nesmí být vydáván za bezpečný rollback po vzniku
-rezervací s kladnou lhůtou: starý kód by jejich podmínky nerespektoval.
-
-**Release rozhodnutí zatím nebylo provedeno.** Tento plán nedokládá READY
-ani nasazení. Výsledek READY / CONDITIONAL / HOLD, odpovědného člověka
-a důvody zaznamenáme podle skutečných důkazů v kroku 7.
+**Stav release evidence.** Peer review implementace, nezávislá reprodukce
+jiným členem, ruční vizuální kontrola a samostatný release kandidát
+zůstávají nedoložené. Návrat ke starému kódu by po vzniku rezervací
+s kladnou lhůtou porušil jejich uložené storno podmínky. Úplná strategie
+obnovy nebyla ověřena. [Stav konečného odevzdání](../../SUBMISSION.md).
 
 
 ## 5. Provedená implementace a její ověření — krok 2
@@ -231,19 +223,13 @@ portálu, účtů, rozvrhu a provozní doby je součástí uvedených 123 testů
 
 ### Co tento výsledek ještě neuzavírá
 
-Implementace je připravená jako diff; after commit/tag a RC artefakt ještě
-nejsou vytvořené. Neproběhlo peer review tohoto diffu ani čistá reprodukce
-jiným člověkem, push/PR CI nebo vizuální prohlídka v prohlížeči (**NOT RUN**).
-Django klient ověřuje HTML a HTTP cesty, nikoliv síťový server a interakce
-v reálném prohlížeči. Nastavení se testovalo přes admin, souběh jeho zápisu
-s vytvořením přes ekvivalentní atomický DB zápis. Bezpečný rollback je
-popsané omezení, nikoliv ověřená schopnost.
-
-Aplikační `sport_booking/db.sqlite3` nebyla migrována ani použita jako
-fixture. Před spuštěním nové aplikace je nutné podle README zastavit
-zapisující procesy, zálohovat DB a spustit `manage.py migrate`.
-Následuje krok 3: nezávislé review implementace a zhodnocení evidence;
-release rozhodnutí zůstává otevřené.
+Django klient ověřil HTML a HTTP cesty prostřednictvím simulovaných
+požadavků. Ruční vizuální kontrola v prohlížeči zůstává nedoložená.
+Nastavení se testovalo přes Django admin a souběh změny konfigurace
+s vytvořením rezervace přes ekvivalentní atomický zápis do databáze.
+Migrační testy pracovaly s oddělenými daty.
+[Aktualizace aplikační databáze](../../README.md#c09--storno-lhůta-uložená-k-rezervaci)
+· [Stav release evidence](#4-navazující-ověření-a-hranice-tohoto-kroku)
 
 
 ## 6. Automatizace a GitHub Actions
@@ -282,7 +268,7 @@ GitHub nahraje `.ci-output/check.log` i při neúspěšném ověření jako arte
 při každém běhu přepisuje; lze změnit `--log`. Selhání instalace ještě
 před spuštěním skriptu je viditelné v logu instalačního kroku na GitHubu.
 
-**Skutečný běh GitHub Actions: NOT RUN.** Změny zatím nebyly commitnuté
-ani pushnuté. Po prvním běhu doplnit URL runu, testovaný SHA a výsledek.
-Připravené workflow není důkazem zeleného CI. Zákaz merge při selhání
-není nastavovaný tímto souborem; vyžadoval by pravidlo větve na GitHubu.
+**Výsledek GitHub Actions.** Běh CI po pushi revize
+`6dcf2bd67f478b952a54cbb6bc5ff63ccbdefe5e` do `main` dne 17. 11. 2026
+skončil úspěšně a vytvořil artefakt `verification-44141510936-1`.
+[Běh CI a jeho artefakt](https://github.com/Filipm64/sport_reservation/actions/runs/44141510936)

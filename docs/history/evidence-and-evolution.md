@@ -55,10 +55,8 @@ dostupnost v jednotlivých fázích dokládá samostatný technický běh.
 
 **Verze plánu:** C11 v1.2, 3. 12. 2026. **Výchozí revize produktu:**
 [`74f86da`](https://github.com/Filipm64/sport_reservation/commit/74f86da20aeec0335db9195216cdc4738f77efb6).
-Pro C11 jsme připravili čtyři metody. V C12 jsme provedli
-[pilot D](#c12--záznam-uživatelské-validace). Metody A–C jsou připravené
-jako alternativy. Aktualizace v1.2 zachycuje konečné znění rozhovoru B.
-Úlohy a otázky pro účastníky jsou na [samostatných kartách](c11-participant-materials.md).
+Pro C11 jsme připravili čtyři metody a [samostatné karty pro účastníky](c11-participant-materials.md).
+V C12 jsme provedli [pilot D](#c12--záznam-uživatelské-validace).
 
 ### Společný základ C11
 
@@ -119,32 +117,17 @@ jak často na ně narazí ostatní hráči.
 
 ### B — Strukturovaný rozhovor a použití
 
-Rozhovor B zkoumá, podle čeho uživatel poznává stav rezervace a zda se
-podle stejných vodítek orientuje i v našem portálu.
-[Pět připravených otázek](c11-participant-materials.md#otázky) vychází
-z běžné zkušenosti s rezervováním. Týkají se výběru termínu, rozpoznání
-potvrzené rezervace, nejistoty, storna a důvodů k nedokončení rezervace.
-Pořadí otázek je pro všechny účastníky stejné. Z odpovědí zaznamenáváme
-krátké doslovné výroky a zvlášť očekávání, která jsme z nich vyvodili.
+Rozhovor jsme připravili, abychom zjistili, podle čeho uživatel pozná,
+že má termín zarezervovaný. [Pět otevřených otázek](c11-participant-materials.md#otázky)
+má pevné pořadí. Z odpovědí bychom zaznamenali krátké doslovné výroky
+a zvlášť očekávání, která z nich vyplývají.
 
 V [praktické úloze](c11-participant-materials.md#praktická-sonda) by se
-účastník pokusil zajistit Krytou halu C11 v 17:00–18:00. Správce během
-úlohy žádost nevyřizuje, takže po úspěšném podání očekáváme
-`PENDING_APPROVAL`. Popis účastníka bychom porovnali s uloženým stavem
-a zapsali, která informace v portálu ho k jeho závěru vedla. Rozhovor
-popisuje očekávání účastníka. Závěr o chování portálu se opírá
-o technické ověření praktické úlohy a platí pro tento scénář.
-
-**Záznamový formulář.** Metoda B zůstala připravenou alternativou.
-
-| Otázka / sonda | Doslovný výrok | Očekávání | Činnost a pozorovaný signál | Uložený stav | Interpretace |
-| --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| Sonda | | | | | |
+účastník pokusil rezervovat Krytou halu C11 v 17:00–18:00. Žádost by
+během úlohy zůstala bez rozhodnutí správce. Zaznamenali bychom, jak
+účastník výsledek chápe a podle čeho ho poznal. Jeho odpověď bychom
+porovnali s databází, kde po podání očekáváme stav `PENDING_APPROVAL`.
+Pozorování by vypovídalo o tomto účastníkovi a tomto scénáři.
 
 ### C — Scénářové akceptační posouzení
 
@@ -163,13 +146,6 @@ Ve výsledku bychom vedle skutečného stavu zaznamenali hodnocení
 účastníka, jeho námitky a případné chybějící podmínky. Závěr by popisoval
 vhodnost řešení pro dané scénáře z pohledu zástupce uživatele.
 Formální převzetí produktu vyžaduje rozhodnutí oprávněného zákazníka.
-
-**Záznamový formulář.** Metoda C zůstala připravenou alternativou.
-
-| Scénář | Důvod hodnocení účastníka a námitky | Provedení | Stav / dostupnost | Vyhodnocení podmínek |
-| --- | --- | --- | --- | --- |
-| C1 | | | | |
-| C2 | | | | |
 
 ### D — Krátký realistický pilot
 
@@ -663,9 +639,9 @@ zápisy celé databáze. Zatížení, SLA a politika retry při timeoutu nejsou
 stanovené. Změna databáze vyžaduje nové ověření souběhu. Statická kontrola
 L2 se vztahuje na uvedené vstupní soubory a přímé přístupy.
 
-**Commit/tag:** Implementace a diagramy: `762af3d`.
-Závěrečná evidence, L1/L2 a nový kontrolní test jsou připravené k ručnímu
-commitu týmem. Výsledný hash doplnit po jeho vytvoření.
+**Revize C03.** Implementace a diagramy jsou v revizi `762af3d`.
+Závěrečná evidence, L1/L2 a kontrolní test jsou v
+[revizi `d5f3687`](https://github.com/Filipm64/sport_reservation/commit/d5f36876d2be882f088bdafb8bd21432919773cb).
 
 ## C05 DD Verification Evidence
 
